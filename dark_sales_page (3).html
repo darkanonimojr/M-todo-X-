@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método X - Kit Digital Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #ff0000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff0000;
+            letter-spacing: -0.5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0.08) 0%, transparent 70%);
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ff0000 0%, #ff4444 50%, #ff6666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .hero-price {
+            font-size: 1.2rem;
+            color: #ff4444;
+            margin-bottom: 50px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(255, 0, 0, 0.4);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 120px 0;
+            background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffffff;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 80px;
+            opacity: 0.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            border-radius: 16px;
+            padding: 35px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 0, 0, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-card.featured {
+            border: 2px solid #ff0000;
+            background: rgba(255, 0, 0, 0.05);
+            transform: scale(1.05);
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .product-features li {
+            padding: 6px 0;
+            position: relative;
+            padding-left: 25px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .product-features li:before {
+            content: '✓';
+            color: #ff0000;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 6px;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #ff0000;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            opacity: 0.5;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        /* Total Section */
+        .total-section {
+            background: rgba(15, 15, 15, 0.8);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .total-original {
+            font-size: 2rem;
+            color: #ff6666;
+            margin-bottom: 15px;
+        }
+
+        .total-final {
+            font-size: 3.5rem;
+            color: #ffffff;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .savings {
+            font-size: 1.3rem;
+            color: #ff4444;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .btn-final {
+            background: #000000;
+            color: white;
+            padding: 25px 60px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-final:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .guarantee {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .guarantee a {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000000;
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #333;
+        }
+
+        .footer a {
+            color: #ff4444;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .product-card.featured {
+                transform: none;
+            }
+
+            .total-section {
+                padding: 30px 20px;
+            }
+            
+            .total-final {
+                font-size: 2.8rem;
+            }
+
+            .btn-final {
+                padding: 20px 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Smooth animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: #ff0000;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float-particle 25s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) translateX(200px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">MÉTODO X</div>
+            <a href="https://pay.hotmart.com/S98369302C?bid=1755205231981" class="btn-primary" style="padding: 12px 30px; font-size: 0.95rem;" target="_blank">COMPRAR AGORA</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>MÉTODO X</h1>
+                <p class="hero-subtitle">Kit Digital Completo com Ferramentas Profissionais</p>
+                <p class="hero-price">🔥 3 Produtos Digitais por apenas R$ 27</p>
+                <a href="https://pay.hotmart.com/S98369302C?bid=1755205231981" class="btn-primary" target="_blank">ADQUIRIR AGORA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Kit Digital Completo</h2>
+            <p class="section-subtitle">Tudo que você precisa para começar seu negócio digital</p>
+
+            <div class="products-grid">
+                <!-- Produto 1 -->
+                <div class="product-card fade-in">
+                    <div class="product-icon">🤖</div>
+                    <h3 class="product-title">IA Criadora de Páginas</h3>
+                    <p class="product-description">
+                        Ferramenta de inteligência artificial para criar páginas de vendas profissionais
+                    </p>
+                    <ul class="product-features">
+                        <li>Interface intuitiva</li>
+                        <li>Templates responsivos</li>
+                        <li>Otimização automática</li>
+                        <li>Múltiplos layouts</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="original-price">R$ 497</span>
+                        INCLUÍDO
+                    </div>
+                </div>
+
+                <!-- Produto 2 - Featured -->
+                <div class="product-card featured fade-in">
+                    <div class="product-icon">⚡</div>
+                    <h3 class="product-title">MÉTODO X</h3>
+                    <p class="product-description">
+                        Sistema completo com estratégias e ferramentas digitais
+                    </p>
+                    <ul class="product-features">
+                        <li>Guia passo-a-passo</li>
+                        <li>Conteúdo em vídeo</li>
+                        <li>Materiais de apoio</li>
+                        <li>Acesso imediato</li>
+                        <li>Suporte incluído</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="original-price">R$ 1.997</span>
+                        R$ 27
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="product-card fade-in">
+                    <div class="product-icon">📱</div>
+                    <h3 class="product-title">1000 Clipes Virais</h3>
+                    <p class="product-description">
+                        Biblioteca com 1000 vídeos em alta qualidade para redes sociais
+                    </p>
+                    <ul class="product-features">
+                        <li>1000 vídeos HD</li>
+                        <li>Diversos formatos</li>
+                        <li>Múltiplos nichos</li>
+                        <li>Licença de uso</li>
+                        <li>Download direto</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="original-price">R$ 697</span>
+                        INCLUÍDO
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Section -->
+            <div class="total-section fade-in">
+                <div class="total-original">
+                    VALOR TOTAL: <span style="text-decoration: line-through;">R$ 3.191</span>
+                </div>
+                <div class="total-final">HOJE: R$ 27</div>
+                <div class="savings">💰 Você economiza R$ 3.164</div>
+                <a href="https://pay.hotmart.com/S98369302C?bid=1755205231981" class="btn-primary" style="font-size: 1.3rem; padding: 20px 50px;" target="_blank">
+                    🚀 GARANTIR MEU KIT AGORA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>⚠️ Oferta Especial</h2>
+            <p>Aproveite este preço promocional por tempo limitado</p>
+            <a href="https://pay.hotmart.com/S98369302C?bid=1755205231981" class="btn-final" target="_blank">
+                COMPRAR POR R$ 27
+            </a>
+            <div class="guarantee">
+                ✅ Garantia de 7 dias<br>
+                ✅ Acesso imediato<br>
+                ✅ <a href="https://wa.link/89vpz9" target="_blank">Suporte via WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Método X. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px;">
+                <a href="https://wa.link/89vpz9" target="_blank">Contato via WhatsApp</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 25 + 's';
+                particle.style.animationDuration = (20 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Fade in animation on scroll
+        function fadeInOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initialize
+        createParticles();
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll();
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
